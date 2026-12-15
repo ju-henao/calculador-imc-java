@@ -45,6 +45,7 @@ public class Datospersonales {
         this.sexo = sexo;
     }
 
+   
     
 
 }
