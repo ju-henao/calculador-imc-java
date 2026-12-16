@@ -36,19 +36,25 @@ public double calcularMG(Mediciones mediciones, Datospersonales datos) {
     return mediciones.getPeso() * (grasa / 100);
 }
 
+
 public double calcularMLG(Mediciones mediciones, Datospersonales datos) {
-    return mediciones.getPeso() - calcularMG(mediciones, datos);
+    double mlg = mediciones.getPeso() - calcularMG(mediciones, datos);
+    return mlg;
 }
 
 public double calcularMB(Mediciones mediciones, Datospersonales datos) {
     double mb;
+
     if (datos.getSexo().equalsIgnoreCase("Hombre")) {
-        mb = (10 * mediciones.getPeso()) + (6.25 * (mediciones.getAltura() * 100)) - (4.92 * datos.getEdad()) + 5;
+        mb = (10 * mediciones.getPeso())
+                + (6.25 * (mediciones.getAltura() * 100))
+                - (5 * datos.getEdad()) + 5;
     } else {
-        mb = (10 * mediciones.getPeso()) + (6.25 * (mediciones.getAltura() * 100)) - (4.92 * datos.getEdad()) - 161;
+        mb = (10 * mediciones.getPeso())
+                + (6.25 * (mediciones.getAltura() * 100))
+                - (5 * datos.getEdad()) - 161;
     }
+
     return mb;
-
 }
-
 }
